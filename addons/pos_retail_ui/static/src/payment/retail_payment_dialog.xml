@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_retail_ui.RetailPaymentDialog">
+        <Dialog
+            bodyClass="'retail-payment-dialog__body'"
+            contentClass="'retail-payment-dialog'"
+            footer="false"
+            header="false"
+            backdrop="true"
+            withBodyPadding="false">
+            <section class="retail-payment" t-att-data-order-finalized="this.currentOrder?.finalized">
+                <header class="retail-payment__header">
+                    <h2 t-out="this.props.title"/>
+                    <button class="retail-payment__close" t-on-click="this.props.close" aria-label="Закрыть">
+                        <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                    </button>
+                </header>
+                <div class="retail-payment__screen">
+                    <PaymentScreen orderUuid="this.props.orderUuid"/>
+                </div>
+            </section>
+        </Dialog>
+    </t>
+
+    <t t-name="pos_retail_ui.PaymentScreenButtons" t-inherit="point_of_sale.PaymentScreenButtons" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'payment-buttons')]/div[1]" position="replace"/>
+    </t>
+</templates>

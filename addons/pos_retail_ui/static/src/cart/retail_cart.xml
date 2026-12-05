@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_retail_ui.OrderlineControls" t-inherit="point_of_sale.Orderline" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'line-details')]" position="after">
+            <div
+                t-if="this.props.mode === 'display' and !this.line.combo_parent_id and !this.line.order_id?.finalized"
+                class="retail-cart__line-controls">
+                <button
+                    class="retail-cart__line-button"
+                    t-on-pointerdown.stop="() => {}"
+                    t-on-pointerup.stop="() => {}"
+                    t-on-click.stop="(event) => this.changeRetailQuantity(event, -1)"
+                    aria-label="Уменьшить количество">−</button>
+                <span class="retail-cart__line-quantity" t-out="this.line.getQuantityStr().unitPart"/>
+                <button
+                    class="retail-cart__line-button"
+                    t-on-pointerdown.stop="() => {}"
+                    t-on-pointerup.stop="() => {}"
+                    t-on-click.stop="(event) => this.changeRetailQuantity(event, 1)"
+                    aria-label="Увеличить количество">+</button>
+                <button
+                    class="retail-cart__line-button retail-cart__line-button--edit"
+                    t-on-pointerdown.stop="() => {}"
+                    t-on-pointerup.stop="() => {}"
+                    t-on-click.stop="(event) => this.openRetailLineEditor(event)"
+                    aria-label="Изменить товар">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 20h4l11-11-4-4L4 16v4Zm9-13 4 4"/>
+                    </svg>
+                </button>
+                <button
+                    class="retail-cart__line-button retail-cart__line-button--remove"
+                    t-on-pointerdown.stop="() => {}"
+                    t-on-pointerup.stop="() => {}"
+                    t-on-click.stop="(event) => this.removeRetailLine(event)"
+                    aria-label="Удалить товар">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5"/>
+                    </svg>
+                </button>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="pos_retail_ui.OrderDisplay" t-inherit="point_of_sale.OrderDisplay" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'order-container')]" position="attributes">
+            <attribute name="class" add="retail-cart__lines" separator=" "/>
+        </xpath>
+
+        <xpath expr="//div[contains(@class, 'order-summary')]" position="replace">
+            <footer class="retail-cart__summary">
+                <div class="retail-cart__quantity">
+                    <span class="retail-cart__quantity-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 7h16l-1.4 12H5.4L4 7Z"/>
+                            <path d="M9 7a3 3 0 0 1 6 0"/>
+                        </svg>
+                    </span>
+                    <span class="retail-cart__quantity-copy">
+                        <small>Товаров</small>
+                        <strong t-out="this.order.totalItemQuantity"/>
+                    </span>
+                </div>
+                <div class="retail-cart__total">
+                    <span>К оплате</span>
+                    <strong t-out="this.order.currencyDisplayPriceIncl"/>
+                </div>
+            </footer>
+        </xpath>
+    </t>
+
+    <t t-name="pos_retail_ui.ProductScreenCart" t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'pads')]" position="replace">
+            <div class="retail-cart__payment-bar">
+                <button
+                    class="retail-cart__payment-button"
+                    t-on-click="this.openRetailPaymentScreen"
+                    t-att-disabled="!this.hasRetailPayableLines() || this.pos.accessRight.disableClickPayment">
+                    <span>Оплатить</span>
+                    <strong t-out="this.currentOrder?.currencyDisplayPriceIncl"/>
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 12h13m-5-5 5 5-5 5"/>
+                    </svg>
+                </button>
+            </div>
+        </xpath>
+    </t>
+</templates>

@@ -1,0 +1,46 @@
+<templates xml:space="preserve">
+ <t t-name="pos_offline_monitor.Network">
+  <div class="retail-network">
+   <header><div><h2>Сеть касс</h2><span>Связь с сервером и доставка чеков</span></div><button class="btn btn-light" t-on-click="this.reset">Сбросить расположение</button></header>
+   <div class="retail-network__legend"><span>● На связи: <b t-out="this.state.registers.filter(r=>r.online).length"/></span><span>● Нет связи: <b t-out="this.state.registers.filter(r=>!r.online).length"/></span><span>Обновление каждые 5 секунд</span></div>
+   <p t-if="this.state.error" class="alert alert-warning" t-out="this.state.error"/>
+   <div class="retail-network__toolbar">
+    <label>Период:</label><select class="form-select w-auto" t-att-value="this.state.period" t-on-change="(ev)=>this.changePeriodField('period',ev)"><option value="today">Сегодня</option><option value="week">Эта неделя</option><option value="month">Этот месяц</option><option value="custom">Свои даты</option></select>
+    <t t-if="this.state.period==='custom'"><input type="date" aria-label="Начало периода" t-att-value="this.state.dateFrom" t-on-change="(ev)=>this.changePeriodField('dateFrom',ev)"/><input type="date" aria-label="Конец периода" t-att-value="this.state.dateTo" t-on-change="(ev)=>this.changePeriodField('dateTo',ev)"/></t>
+   </div>
+   <div class="retail-network__toolbar">
+    <button class="btn btn-light" aria-label="Уменьшить масштаб" t-on-click="()=>this.zoom(0.8)">−</button>
+    <span t-out="Math.round(this.state.zoom*100)+'%'"/>
+    <button class="btn btn-light" aria-label="Увеличить масштаб" t-on-click="()=>this.zoom(1.25)">+</button>
+    <button class="btn btn-light" t-on-click="this.fit">Вместить все</button>
+    <span>Кассы: <b t-out="this.state.registers.length"/> · Колесо — масштаб, фон — перемещение</span>
+   </div>
+   <div class="retail-network__viewport" t-on-wheel="this.wheel" t-on-pointerdown="this.pan"><div class="retail-network__canvas" t-att-style="'width:'+this.bounds.width+'px;height:'+this.bounds.height+'px;transform:translate('+this.state.panX+'px,'+this.state.panY+'px) scale('+this.state.zoom+')'">
+    <svg class="retail-network__edges" aria-hidden="true">
+     <t t-foreach="this.state.registers" t-as="r" t-key="r.id">
+      <path t-att-data-register-edge="r.id" t-att-d="this.path(r)" t-att-class="r.online?'online':'offline'"/>
+     </t>
+      <g t-foreach="this.state.packets" t-as="packet" t-key="packet.id" class="retail-network__delivery">
+       <path class="retail-network__delivery-track" t-att-d="this.deliveryPath(packet)"/>
+       <g class="retail-network__packet" t-att-style="this.deliveryStyle(packet)">
+        <circle r="13" fill="#10b981" fill-opacity="0.18"/>
+        <rect x="-6" y="-8" width="12" height="16" rx="2" fill="white" stroke="#059669" stroke-width="2"/>
+        <path d="M -3 -3 h6 M -3 1 h6 M -3 5 h4" stroke="#059669" stroke-width="1.5"/>
+       </g>
+      </g>
+    </svg>
+    <div class="retail-network__server" t-att-class="this.state.arriving?'is-receiving':''" t-att-style="'left:'+(this.serverX-160)+'px'">
+     <div><strong>Главный сервер Odoo</strong><small t-out="this.state.periodLabel"/><div class="retail-network__server-totals"><b t-out="this.state.receiptCount+' чеков'"/><span t-foreach="this.state.totals" t-as="total" t-key="total.currency" t-out="total.amount.toLocaleString('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+total.currency"/></div></div>
+    </div>
+    <article t-foreach="this.state.registers" t-as="r" t-key="r.id" class="retail-network__register" t-att-class="r.online?'is-online':'is-offline'" t-att-style="'left:'+r.x+'px;top:'+r.y+'px'" t-on-pointerdown="(e)=>this.move(r,e)">
+     <div class="retail-network__name"><strong t-out="r.name"/><span t-out="r.online?'На связи':'Нет связи'"/></div>
+     <small t-out="'Касса ID '+r.id+' · '+r.session"/><div class="retail-network__count"><b t-out="r.pending"/><span>чеков в очереди</span></div>
+     <div class="retail-network__receipt">Последний чек: <b t-out="r.last_order ? '#'+r.last_order : '—'"/></div>
+     <small t-out="r.seen ? 'Последний сигнал: '+r.seen+' UTC' : 'Касса ещё не отправляла состояние'"/>
+    </article>
+    <div t-if="!this.state.loading and !this.state.registers.length" class="retail-network__empty">Кассы пока не настроены</div>
+   </div></div>
+   <footer>Перетаскивайте карточки касс. Движение по линии означает появление нового принятого чека. Нет сигнала более 35 секунд — касса недоступна.</footer>
+  </div>
+ </t>
+</templates>

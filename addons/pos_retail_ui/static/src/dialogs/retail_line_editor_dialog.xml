@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_retail_ui.RetailLineEditorDialog">
+        <Dialog
+            bodyClass="'retail-line-editor-dialog__body'"
+            contentClass="'retail-line-editor-dialog'"
+            footer="false"
+            header="false"
+            backdrop="true"
+            withBodyPadding="false">
+            <section class="retail-line-editor">
+                <header class="retail-line-editor__header">
+                    <span>
+                        <strong>Изменить товар</strong>
+                        <small t-if="this.props.productName" t-out="this.props.productName"/>
+                    </span>
+                    <button class="retail-line-editor__close" t-on-click="this.props.close" aria-label="Закрыть">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 6l12 12M18 6 6 18"/>
+                        </svg>
+                    </button>
+                </header>
+                <nav class="retail-line-editor__modes" aria-label="Режим изменения">
+                    <button
+                        t-foreach="this.modeButtons"
+                        t-as="button"
+                        t-key="button.value"
+                        t-att-class="'retail-line-editor__mode ' + (this.props.getMode() === button.value ? 'is-active' : '')"
+                        t-att-disabled="button.disabled"
+                        t-on-click="() => this.onNumpadClick(button.value)"
+                        t-out="button.text or button.value"/>
+                </nav>
+                <div class="retail-line-editor__value">
+                    <small t-out="this.modeLabel"/>
+                    <strong t-out="this.displayValue"/>
+                </div>
+                <div class="retail-line-editor__keyboard">
+                    <div class="retail-line-editor__digits">
+                        <button
+                            t-foreach="this.numericButtons"
+                            t-as="button"
+                            t-key="button.value"
+                            t-att-class="button.value === '0' ? 'is-zero' : ''"
+                            t-att-disabled="button.disabled"
+                            t-on-click="() => this.onNumpadClick(button.value)"
+                            t-out="button.text or button.value"/>
+                    </div>
+                    <div class="retail-line-editor__utilities">
+                        <button
+                            t-foreach="this.utilityButtons"
+                            t-as="button"
+                            t-key="button.value"
+                            t-att-class="button.value === 'Backspace' ? 'is-backspace' : ''"
+                            t-att-disabled="button.disabled"
+                            t-on-click="() => this.onNumpadClick(button.value)"
+                            t-out="button.text or button.value"/>
+                    </div>
+                </div>
+                <button class="retail-line-editor__done" t-on-click="this.props.close">Готово</button>
+            </section>
+        </Dialog>
+    </t>
+</templates>

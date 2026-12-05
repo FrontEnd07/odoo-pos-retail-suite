@@ -1,0 +1,207 @@
+// Left retail drawer ---------------------------------------------------------
+
+.retail-drawer-dialog {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 25rem;
+    max-width: 92vw;
+    height: 100vh;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: 0.8rem 0 2.5rem rgba(20, 28, 35, 0.24);
+    animation: retail-drawer-enter 180ms ease-out both;
+}
+
+.retail-drawer-body {
+    height: 100%;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+.retail-drawer {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    color: #27323d;
+    background: #fff;
+}
+
+.retail-drawer__header {
+    min-height: 5.25rem;
+    padding: 0.9rem 1rem 0.9rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    border-bottom: 1px solid #e1e5e8;
+    background: #27323d;
+    color: #fff;
+}
+
+.retail-drawer__cashier {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    strong,
+    small {
+        display: block;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    small {
+        margin-top: 0.18rem;
+        color: #b9c2ca;
+        font-size: 0.78rem;
+    }
+}
+
+.retail-drawer__avatar {
+    width: 2.8rem;
+    height: 2.8rem;
+    flex: 0 0 2.8rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #f36b21;
+}
+
+.retail-drawer__avatar svg,
+.retail-drawer__close svg,
+.retail-drawer__item svg,
+.retail-drawer__power-actions svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.retail-drawer__avatar svg {
+    width: 1.65rem;
+    height: 1.65rem;
+}
+
+.retail-drawer__close {
+    width: 2.7rem;
+    height: 2.7rem;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: #d8dfe4;
+
+    svg {
+        width: 1.5rem;
+        height: 1.5rem;
+    }
+}
+
+.retail-drawer__nav {
+    flex: 1;
+    padding: 0.65rem 0;
+    overflow-y: auto;
+}
+
+.retail-drawer__item {
+    width: 100%;
+    min-height: 4rem;
+    padding: 0 1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 0;
+    border-left: 4px solid transparent;
+    background: transparent;
+    color: #3d4853;
+    font-size: 1.03rem;
+    text-align: left;
+
+    svg {
+        width: 1.65rem;
+        height: 1.65rem;
+        flex: 0 0 1.65rem;
+        color: #7b8791;
+    }
+
+    &:hover,
+    &:focus-visible {
+        outline: 0;
+        background: #f1f4f6;
+    }
+
+    &.is-active {
+        border-left-color: #f36b21;
+        background: #fff4ed;
+        color: #d9520f;
+
+        svg {
+            color: #f36b21;
+        }
+    }
+
+    &--danger {
+        color: #c7352b;
+
+        svg {
+            color: #c7352b;
+        }
+
+        &:hover,
+        &:focus-visible {
+            background: #fff1ef;
+        }
+    }
+}
+
+.retail-drawer__footer {
+    border-top: 1px solid #e1e5e8;
+}
+
+.retail-drawer__power-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-top: 1px solid #e8ebed;
+
+    button {
+        min-height: 4.5rem;
+        padding: 0.6rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        border: 0;
+        background: #f4f6f7;
+        color: #56616b;
+        font-size: 0.8rem;
+
+        + button {
+            border-left: 1px solid #dde2e5;
+        }
+
+        &.is-danger {
+            color: #c43e32;
+        }
+    }
+
+    svg {
+        width: 1.55rem;
+        height: 1.55rem;
+    }
+}
+
+@keyframes retail-drawer-enter {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_retail_ui.TicketScreen" t-inherit="point_of_sale.TicketScreen" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'ticket-screen')]" position="attributes">
+            <attribute name="class" add="retail-ticket-screen" separator=" "/>
+        </xpath>
+
+        <xpath expr="//div[contains(@class, 'leftpane')]/t[@t-if]/div[1]" position="replace">
+            <div t-if="this.isOrderSynced" t-att-class="{ 'highlight text-danger': !this.getHasItemsToRefund() }" class="retail-ticket-screen__hint">
+                Выберите товары для возврата и укажите количество
+            </div>
+        </xpath>
+
+        <xpath expr="//button[contains(@class, 'review-button')]/span" position="replace">
+            <span class="d-block">Возврат</span>
+        </xpath>
+    </t>
+</templates>

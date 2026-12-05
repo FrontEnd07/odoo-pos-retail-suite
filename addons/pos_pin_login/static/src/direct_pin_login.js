@@ -164,6 +164,10 @@ patch(LoginScreen.prototype, {
     },
 
     get retailSyncStatus() {
+        if(this.pos.retailAgentSync?.active){
+            const agent=this.pos.retailAgentSync;
+            return {ready:!agent.error&&agent.pending===0,count:agent.pending??0,label:agent.error?'Агент недоступен':agent.pending===null?'Проверка синхронизации':agent.pending?`Ожидают отправки: ${agent.pending}`:'Данные синхронизированы'};
+        }
         const pending = Object.values(this.pos.pendingOrder || {}).reduce(
             (total, orders) => total + (orders?.size || 0),
             0
@@ -234,7 +238,14 @@ patch(LoginScreen.prototype, {
         if (!this.state.pin) {
             return;
         }
+        if (this.state.pin === "00000") {
+            this.state.pin = "";
+            this.updatePinDisplay();
+            window.location.assign("http://127.0.0.1:17861/setup");
+            return;
+        }
         const employee = await this.pos.selectCashier(this.state.pin, true);
+        if(employee){this.pos.requestAgentOpeningAfterLogin?.();}
         if (!employee) {
             this.state.pin = "";
             this.updatePinDisplay();

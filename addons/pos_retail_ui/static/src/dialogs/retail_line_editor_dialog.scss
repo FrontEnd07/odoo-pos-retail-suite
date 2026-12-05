@@ -1,0 +1,230 @@
+.retail-line-editor-dialog {
+    width: calc(100vw - 2rem);
+    max-width: 28rem;
+    border: 0;
+    border-radius: 0;
+    background: #fff;
+    box-shadow: 0 1.25rem 3.5rem rgba(20, 27, 33, 0.3);
+}
+
+.retail-line-editor-dialog__body {
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+.retail-line-editor {
+    padding: 0 1.25rem 1.25rem;
+}
+
+.retail-line-editor__header {
+    min-height: 4.25rem;
+    margin: 0 -1.25rem;
+    padding: 0 0.85rem 0 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid #e5e8ea;
+    background: #fff;
+
+    > span {
+        min-width: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+
+    strong,
+    small {
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    strong {
+        color: #27323c;
+        font-size: 1.08rem;
+    }
+
+    small {
+        color: #7b858e;
+        font-size: 0.8rem;
+    }
+}
+
+.retail-line-editor__close {
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    flex: 0 0 2.6rem;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #717d87;
+
+    &:hover,
+    &:focus-visible {
+        outline: 0;
+        background: #eef1f3;
+        color: #27323c;
+    }
+
+    svg {
+        width: 1.35rem;
+        height: 1.35rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+    }
+}
+
+.retail-line-editor__modes {
+    margin-top: 0.85rem;
+    display: grid;
+    grid-auto-columns: minmax(0, 1fr);
+    grid-auto-flow: column;
+    border-bottom: 1px solid #dfe3e6;
+    background: transparent;
+}
+
+.retail-line-editor__mode {
+    min-height: 3rem;
+    padding: 0.4rem;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: #fff;
+    color: #7a858e;
+    font-size: 0.9rem;
+    font-weight: 650;
+
+    &.is-active {
+        border-bottom-color: #f36b21;
+        background: #fff;
+        color: #df5714;
+    }
+
+    &:disabled {
+        background: #fff;
+        color: #aab1b7;
+    }
+}
+
+.retail-line-editor__value {
+    min-height: 4.75rem;
+    margin-top: 0.85rem;
+    padding: 0.65rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border: 0;
+    background: #f3f5f6;
+
+    small {
+        color: #89929a;
+        font-size: 0.78rem;
+    }
+
+    strong {
+        max-width: 100%;
+        overflow: hidden;
+        color: #18222c;
+        font-size: 2.15rem;
+        font-weight: 700;
+        line-height: 1.1;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.retail-line-editor__digits,
+.retail-line-editor__utilities {
+    display: grid;
+    gap: 0.45rem;
+    background: transparent;
+
+    button {
+        min-height: 3.7rem;
+        padding: 0.25rem;
+        border: 0;
+        background: #f3f5f6;
+        color: #27323c;
+        font-size: 1.3rem;
+        font-weight: 550;
+
+        &:hover:not(:disabled),
+        &:focus-visible:not(:disabled) {
+            outline: 0;
+            background: #e9edef;
+            color: #df5714;
+        }
+
+        &:active:not(:disabled) {
+            background: #f36b21;
+            color: #fff;
+        }
+
+        &:disabled {
+            background: #f3f5f6;
+            color: #aab1b7;
+        }
+    }
+}
+
+.retail-line-editor__keyboard {
+    margin-top: 1rem;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(4.25rem, 1fr);
+    gap: 0.45rem;
+}
+
+.retail-line-editor__digits {
+    margin-top: 0;
+    grid-template-columns: repeat(3, 1fr);
+    border: 0;
+
+    .is-zero {
+        grid-column: 2;
+    }
+}
+
+.retail-line-editor__utilities {
+    margin-top: 0;
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(3, 1fr);
+    border: 0;
+
+    button {
+        min-height: 0;
+    }
+
+    .is-backspace {
+        background: #fff0e8;
+        color: #cf3f3f;
+    }
+}
+
+.retail-line-editor__done {
+    width: 100%;
+    min-height: 3.8rem;
+    margin-top: 1rem;
+    border: 0;
+    background: #f36b21;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 700;
+
+    &:hover,
+    &:focus-visible {
+        outline: 0;
+        background: #dc5815;
+    }
+
+    &:active {
+        background: #c94e11;
+    }
+}

@@ -1,0 +1,372 @@
+// Retail POS header ----------------------------------------------------------
+
+.retail-pos-statusbar {
+    position: relative;
+    min-height: 2.4rem;
+    padding: 0 0.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    background: #e75a0d;
+    box-shadow: none;
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 600;
+
+    &.is-warning {
+        background: #c87a0d;
+    }
+
+    &.is-error {
+        background: #c83d32;
+    }
+}
+
+.retail-pos-statusbar__message,
+.retail-pos-statusbar__cashier,
+.retail-pos-statusbar__indicators,
+.retail-pos-indicator {
+    display: flex;
+    align-items: center;
+}
+
+.retail-pos-statusbar__message {
+    min-width: 8.5rem;
+    gap: 0.5rem;
+    white-space: nowrap;
+}
+
+.retail-pos-statusbar__cashier {
+    position: absolute;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    min-height: 0;
+    gap: 0.45rem;
+    max-width: 36%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    transform: translateX(-50%);
+    white-space: nowrap;
+
+    svg {
+        width: 1.1rem;
+        height: 1.1rem;
+        flex: 0 0 auto;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    strong {
+        overflow: hidden;
+        color: #fff;
+        font-size: 0.84rem;
+        font-weight: 700;
+        text-overflow: ellipsis;
+    }
+}
+
+.retail-pos-statusbar__dot {
+    width: 0.62rem;
+    height: 0.62rem;
+    flex: 0 0 auto;
+    border-radius: 50%;
+    background: #aaf0bb;
+    box-shadow: 0 0 0 0.18rem rgba(255, 255, 255, 0.13), 0 0 0.6rem rgba(170, 240, 187, 0.42);
+}
+
+.retail-pos-statusbar.is-warning .retail-pos-statusbar__dot {
+    background: #ffe08a;
+}
+
+.retail-pos-statusbar.is-error .retail-pos-statusbar__dot {
+    background: #ffb5b5;
+}
+
+.retail-pos-statusbar__indicators {
+    gap: 0.58rem;
+}
+
+.retail-pos-indicator {
+    min-width: 1.25rem;
+    height: auto;
+    padding: 0;
+    justify-content: center;
+    gap: 0.18rem;
+    border: 0;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.42);
+    font-size: 0.78rem;
+    transition: color 120ms ease;
+
+    svg {
+        width: 1.12rem;
+        height: 1.12rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    &.is-ready {
+        color: rgba(255, 255, 255, 0.82);
+        background: transparent;
+    }
+
+    &.is-warning {
+        color: #ffe08a;
+        background: transparent;
+    }
+
+    &.is-error {
+        color: #fff1f1;
+        background: transparent;
+    }
+}
+
+.retail-pos-statusbar__clock {
+    width: 4.65rem;
+    height: auto;
+    margin-left: 0.1rem;
+    padding: 0 0 0 0.7rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.26);
+    background: transparent;
+    text-align: right;
+    font-size: 0.82rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.retail-pos-mainbar {
+    min-height: 4.25rem;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    border-bottom: 1px solid #3d4853;
+    background: #27323d;
+    color: #fff;
+}
+
+.retail-pos-mainbar__menu {
+    width: 4.25rem;
+    flex: 0 0 4.25rem;
+}
+
+.retail-pos-mainbar__button {
+    min-width: 3.75rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #e7ebee;
+    font-size: 1.45rem;
+
+    svg {
+        width: 1.65rem;
+        height: 1.65rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    &:hover,
+    &:focus-visible {
+        outline: 0;
+        background: #34424f;
+        color: #fff;
+    }
+
+    &:active {
+        background: #1f2932;
+    }
+}
+
+.retail-pos-mainbar__categories {
+    min-width: 0;
+    flex: 1 1 auto;
+    height: 100%;
+    overflow: hidden;
+}
+
+.retail-category-carousel {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    display: flex;
+    align-items: stretch;
+    background: #27323d;
+}
+
+.retail-category-swiper {
+    min-width: 0;
+    height: 100%;
+    flex: 1 1 auto;
+    overflow: hidden;
+
+    .swiper-wrapper {
+        height: 100%;
+        align-items: stretch;
+    }
+}
+
+.retail-category-carousel__arrow {
+    width: 2.65rem;
+    min-width: 2.65rem;
+    height: 100%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 0;
+    background: #202b34;
+    color: #e7ebee;
+    cursor: pointer;
+    transition: background 140ms ease, color 140ms ease, opacity 140ms ease;
+
+    svg {
+        width: 1.45rem;
+        height: 1.45rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    &:hover,
+    &:focus-visible {
+        outline: 0;
+        background: #34424f;
+        color: #fff;
+    }
+
+    &.swiper-button-disabled {
+        opacity: 0.28;
+        cursor: default;
+        pointer-events: none;
+    }
+
+    &.swiper-button-lock {
+        display: none;
+    }
+}
+
+.retail-pos-category {
+    --background-color: #27323d;
+    --color: #cbd2d8;
+    min-width: max-content;
+    height: 100%;
+    padding: 0 1.25rem;
+    flex: 0 0 auto;
+    width: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    border-radius: 0;
+    background: #27323d !important;
+    background-color: var(--background-color) !important;
+    color: var(--color) !important;
+    font-size: 1rem;
+    font-weight: 500;
+    text-transform: uppercase;
+
+    &:hover,
+    &:focus-visible {
+        --background-color: #303d48;
+        --color: #fff;
+        outline: 0;
+        background: #303d48 !important;
+        color: var(--color) !important;
+    }
+
+    &.is-active {
+        --background-color: #27323d;
+        --color: #fff;
+        border-bottom-color: #f36b21;
+        background: #27323d !important;
+        color: var(--color) !important;
+    }
+}
+
+.retail-pos-category--sale {
+    font-weight: 700;
+}
+
+.retail-pos-mainbar__actions {
+    position: relative;
+    display: flex;
+    flex: 0 0 auto;
+    align-items: stretch;
+    border-left: 1px solid #3d4853;
+}
+
+.retail-pos-mainbar__orders {
+    position: relative;
+}
+
+.retail-pos-mainbar__badge {
+    position: absolute;
+    top: 0.45rem;
+    right: 0.35rem;
+    min-width: 1.25rem;
+    height: 1.25rem;
+    padding: 0 0.3rem;
+    display: grid;
+    place-items: center;
+    border: 2px solid #27323d;
+    border-radius: 999px;
+    background: #f36b21;
+    color: #fff;
+    font-size: 0.7rem;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.retail-pos-search-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media (max-width: 900px) {
+    .retail-pos-mainbar__actions .retail-pos-mainbar__button:nth-child(-n + 2) {
+        display: none;
+    }
+
+    .retail-pos-statusbar__indicators {
+        gap: 0.2rem;
+    }
+
+    .retail-pos-statusbar__message {
+        min-width: 0;
+    }
+
+    .retail-pos-statusbar__cashier {
+        max-width: 30%;
+
+        > span {
+            display: none;
+        }
+    }
+
+    .retail-pos-indicator {
+        min-width: 1.7rem;
+        padding: 0 0.25rem;
+    }
+}

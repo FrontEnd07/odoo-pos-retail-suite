@@ -48,9 +48,7 @@
             <div class="pos-direct-pin-card">
                 <div class="retail-pin-brand">
                     <img class="retail-pin-logo" t-att-src="this.logoUrl" alt="Логотип компании"/>
-                    <div class="retail-pin-company" t-out="this.pos.config.name"/>
                 </div>
-                <div class="retail-pin-instruction">Введите PIN сотрудника</div>
                 <div class="pos-direct-pin-input-row">
                     <input
                         t-ref="this.autofocusRef"
@@ -59,6 +57,7 @@
                         pattern="[0-9]*"
                         readonly="readonly"
                         autocomplete="off"
+                        placeholder="Воспользуйтесь картой или введите код"
                         t-att-value="this.state.showPin ? this.state.pin : '•'.repeat(this.state.pin.length)"
                         class="pos-direct-pin-display form-control form-control-lg text-center"
                         aria-label="PIN" />
@@ -88,18 +87,15 @@
                     <button class="retail-pin-key" t-on-click="() => this.appendPinDigit('7')">7</button>
                     <button class="retail-pin-key" t-on-click="() => this.appendPinDigit('8')">8</button>
                     <button class="retail-pin-key" t-on-click="() => this.appendPinDigit('9')">9</button>
+                    <span class="retail-pin-key-spacer" aria-hidden="true"/>
+                    <button class="retail-pin-key" t-on-click="() => this.appendPinDigit('0')">0</button>
                     <button class="retail-pin-key retail-pin-key-action retail-pin-key-delete" t-on-click="() => this.removePinDigit()" aria-label="Удалить последнюю цифру">
                         <svg class="retail-pin-backspace-icon" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M22 3H7c-.69 0-1.23.35-1.59.88L0 12l5.41 8.12c.36.53.9.88 1.59.88h15c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2Zm-3 12.59L17.59 17 14 13.41 10.41 17 9 15.59 12.59 12 9 8.41 10.41 7 14 10.59 17.59 7 19 8.41 15.41 12 19 15.59Z"/>
                         </svg>
                     </button>
-                    <button class="retail-pin-key" t-on-click="() => this.appendPinDigit('0')">0</button>
-                    <button class="retail-pin-key retail-pin-key-action retail-pin-key-submit" t-on-click="() => this.submitPin()" aria-label="Войти">
-                        <svg viewBox="0 0 32 32" aria-hidden="true">
-                            <path d="M6 16h19m-7-7 7 7-7 7"/>
-                        </svg>
-                    </button>
                 </div>
+                <button class="retail-pin-submit" t-on-click="() => this.submitPin()">Войти</button>
             </div>
         </xpath>
     </t>

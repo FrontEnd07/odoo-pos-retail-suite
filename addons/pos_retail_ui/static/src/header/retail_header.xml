@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_retail_ui.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('pos-topheader')]" position="replace">
+            <div t-att-class="'retail-pos-statusbar is-' + this.retailHeaderStatus.level">
+                <div class="retail-pos-statusbar__message">
+                    <span class="retail-pos-statusbar__dot"/>
+                    <span t-out="this.retailHeaderStatus.label"/>
+                </div>
+                <div t-if="this.retailHeaderCashierName" class="retail-pos-statusbar__cashier" t-att-title="`Активный кассир: ${this.retailHeaderCashierName}`">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="3.5"/>
+                        <path d="M5 20a7 7 0 0 1 14 0"/>
+                    </svg>
+                    <strong t-out="this.retailHeaderCashierName"/>
+                </div>
+                <div class="retail-pos-statusbar__indicators">
+                    <span class="retail-pos-indicator is-ready" t-att-title="`Касса №${this.retailHeaderRegisterNumber}`">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 5h16v11H4zM8 20h8M12 16v4"/>
+                        </svg>
+                        <b t-out="this.retailHeaderRegisterNumber"/>
+                    </span>
+                    <span t-att-class="'retail-pos-indicator ' + (this.retailHeaderOnline ? 'is-ready' : 'is-error')" t-att-title="this.retailHeaderOnline ? 'Сервер доступен' : 'Нет связи с сервером'">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 12.5a10 10 0 0 1 14 0M8 16a6 6 0 0 1 8 0M11 19.2a1.5 1.5 0 0 1 2 0"/>
+                        </svg>
+                    </span>
+                    <span t-att-class="'retail-pos-indicator ' + (this.retailHeaderPendingCount ? 'is-warning' : 'is-ready')" t-att-title="this.retailHeaderPendingCount ? 'Ожидается синхронизация' : 'Данные синхронизированы'">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 7h-5V2M4 17h5v5M19 12a7 7 0 0 0-12-5L5 9M5 12a7 7 0 0 0 12 5l2-2"/>
+                        </svg>
+                        <b t-if="this.retailHeaderPendingCount" t-out="this.retailHeaderPendingCount"/>
+                    </span>
+                    <span t-att-class="'retail-pos-indicator ' + (this.state.retailScannerSeen ? 'is-ready' : 'is-muted')" t-att-title="this.state.retailScannerSeen ? 'Сканер активен' : 'Сканер не проверен'">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 5h3M4 5v3M20 5h-3M20 5v3M4 19h3M4 19v-3M20 19h-3M20 19v-3M7 10v4M10 9v6M13 10v4M16 9v6"/>
+                        </svg>
+                    </span>
+                    <span t-att-class="'retail-pos-indicator ' + (this.retailHeaderPrinterReady ? 'is-ready' : 'is-muted')" t-att-title="this.retailHeaderPrinterReady ? 'Принтер подключён' : 'Принтер не подключён'">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 9V3h12v6M6 18H4V10h16v8h-2M7 15h10v6H7zM17 12h1"/>
+                        </svg>
+                    </span>
+                    <time class="retail-pos-statusbar__clock" t-out="this.retailHeaderTime"/>
+                </div>
+            </div>
+            <div class="retail-pos-mainbar">
+                <button class="retail-pos-mainbar__button retail-pos-mainbar__menu" t-on-click="this.openBurgerMenu" aria-label="Открыть главное меню" title="Главное меню">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                <div class="retail-pos-mainbar__categories">
+                    <CategorySelector/>
+                </div>
+                <div class="retail-pos-mainbar__actions">
+                    <button class="retail-pos-mainbar__button retail-pos-mainbar__orders" t-on-click="this.openRetailOrderSwitcher" title="Открытые заказы" aria-label="Открытые заказы">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M5 4h14v16H5zM8 8h8M8 12h8M8 16h5"/>
+                        </svg>
+                        <span t-if="this.retailOpenOrderCount" class="retail-pos-mainbar__badge" t-out="this.retailOpenOrderCount"/>
+                    </button>
+                    <button class="retail-pos-mainbar__button" t-on-click="this.openRetailTechnicalInfo" title="Информация" aria-label="Информация">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 11v6M12 7.5h.01"/>
+                        </svg>
+                    </button>
+                    <button class="retail-pos-mainbar__button" t-on-click="this.printRetailSaleDetails" title="Печать отчёта по продажам" aria-label="Печать отчёта по продажам">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 9V3h12v6M6 18H4V10h16v8h-2M7 15h10v6H7zM17 12h1"/>
+                        </svg>
+                    </button>
+                    <button class="retail-pos-mainbar__button" t-on-click="this.onTicketButtonClick" title="Заказы и чеки" aria-label="Заказы и чеки">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21zM9 8h6M9 12h6M9 16h4"/>
+                        </svg>
+                    </button>
+                    <button class="retail-pos-mainbar__button" t-on-click="this.openRetailSearch" title="Поиск товаров" aria-label="Поиск товаров">
+                        <svg viewBox="0 0 24 24" aria-hidden="true">
+                            <circle cx="10.5" cy="10.5" r="6.5"/>
+                            <path d="m15.5 15.5 5 5"/>
+                        </svg>
+                    </button>
+                    <div class="retail-pos-search-input">
+                        <Input tModel="[this.pos, 'searchProductWord']"
+                            placeholder.translate="Search products..."
+                            icon="'search'"
+                            debounceMillis="500"
+                            getRef="(ref) => this.inputRef = ref"
+                            t-if="this.pos.showSearchButton()" />
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="pos_retail_ui.CategorySelector" t-inherit="point_of_sale.CategorySelector" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@t-attf-class, 'category-list')]" position="replace">
+            <div class="retail-category-carousel">
+                <button class="retail-category-carousel__arrow retail-category-carousel__arrow--previous"
+                    aria-label="Предыдущие категории"
+                    title="Предыдущие категории">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg>
+                </button>
+                <div class="swiper retail-category-swiper">
+                    <div class="swiper-wrapper">
+                        <button
+                            class="swiper-slide retail-pos-category retail-pos-category--sale"
+                            t-att-class="{'is-active': !this.pos.selectedCategory}"
+                            t-on-click="this.openRetailSale">
+                            ПРОДАЖА
+                        </button>
+                        <t t-foreach="this.getCategoriesAndSub()" t-as="category" t-key="category.id">
+                            <button
+                                class="swiper-slide retail-pos-category"
+                                t-att-class="{'is-active': category.isSelected}"
+                                t-on-click="() => this.openRetailCategory(category.id)">
+                                <span t-if="category.name" t-out="category.name"/>
+                            </button>
+                        </t>
+                    </div>
+                </div>
+                <button class="retail-category-carousel__arrow retail-category-carousel__arrow--next"
+                    aria-label="Следующие категории"
+                    title="Следующие категории">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+                </button>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="pos_retail_ui.ProductScreen" t-inherit="point_of_sale.ProductScreen" t-inherit-mode="extension">
+        <xpath expr="//CategorySelector" position="attributes">
+            <attribute name="t-if">false</attribute>
+        </xpath>
+    </t>
+</templates>

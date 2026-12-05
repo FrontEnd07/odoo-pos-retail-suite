@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_retail_ui.BurgerMenuDialog" t-inherit="point_of_sale.BurgerMenuDialog" t-inherit-mode="extension">
+        <xpath expr="//Dialog" position="replace">
+            <Dialog
+                bodyClass="'retail-drawer-body'"
+                contentClass="'retail-drawer-dialog'"
+                footer="false"
+                header="false"
+                backdrop="true"
+                withBodyPadding="false">
+                <aside class="retail-drawer">
+                    <header class="retail-drawer__header">
+                        <div class="retail-drawer__cashier">
+                            <span class="retail-drawer__avatar">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                            </span>
+                            <div>
+                                <strong t-out="this.pos.accessRight.cashier?.name || this.pos.accessRight.loggedCashier?.name || 'Кассир'"/>
+                                <small>Рабочее место кассира</small>
+                            </div>
+                        </div>
+                        <button class="retail-drawer__close" t-on-click="() => this.props.close()" aria-label="Закрыть меню">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                        </button>
+                    </header>
+
+                    <nav class="retail-drawer__nav">
+                        <button class="retail-drawer__item is-active" t-on-click="this.openRetailSale">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zM4 10h16M10 4v16"/></svg>
+                            <span>Продажа</span>
+                        </button>
+                        <button class="retail-drawer__item" t-on-click="this.openRetailOrders">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21zM9 8h6M9 12h6M9 16h4"/></svg>
+                            <span>Заказы и возврат</span>
+                        </button>
+                        <button class="retail-drawer__item retail-drawer__item--danger" t-on-click="this.closeRetailShift">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 16v-5M12 16V8M16 16v-3M20 16V6"/></svg>
+                            <span t-out="this.pos.retailShiftClosed ? 'Открыть смену' : 'Закрыть смену'"/>
+                        </button>
+                        <button class="retail-drawer__item">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg>
+                            <span>Техническая информация</span>
+                        </button>
+                        <button class="retail-drawer__item" t-on-click="this.openRetailSettings">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1z"/></svg>
+                            <span>Настройки</span>
+                        </button>
+                    </nav>
+
+                    <footer class="retail-drawer__footer">
+                        <button class="retail-drawer__item" t-on-click="this.switchRetailCashier">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 8h6M19 5v6"/></svg>
+                            <span>Сменить пользователя</span>
+                        </button>
+                        <div class="retail-drawer__power-actions">
+                            <button t-on-click="() => this.runRetailSystemAction('reboot')" title="Перезагрузить кассу">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M19 12a7 7 0 1 1-2-5l3 3"/></svg>
+                                <span>Перезагрузить</span>
+                            </button>
+                            <button class="is-danger" t-on-click="() => this.runRetailSystemAction('poweroff')" title="Выключить кассу">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v10M6.3 5.7a8 8 0 1 0 11.4 0"/></svg>
+                                <span>Выключить</span>
+                            </button>
+                        </div>
+                    </footer>
+                </aside>
+            </Dialog>
+        </xpath>
+    </t>
+</templates>

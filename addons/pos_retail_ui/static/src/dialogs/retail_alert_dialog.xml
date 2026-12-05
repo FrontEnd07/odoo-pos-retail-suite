@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+    <t t-name="pos_retail_ui.RetailAlertDialog">
+        <Dialog
+            bodyClass="'retail-alert-dialog__body'"
+            contentClass="'retail-alert-dialog'"
+            footer="false"
+            header="false"
+            backdrop="true"
+            withBodyPadding="false">
+            <section t-att-class="'retail-alert retail-alert--' + this.props.variant">
+                <div class="retail-alert__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3 2.8 20h18.4L12 3Z"/>
+                        <path d="M12 9v5M12 17.5h.01"/>
+                    </svg>
+                </div>
+                <div class="retail-alert__content">
+                    <h2 t-out="this.props.title"/>
+                    <p t-if="this.props.body" t-out="this.props.body"/>
+                    <p class="retail-alert__error" t-if="this.state.error" t-out="this.state.error"/>
+                </div>
+                <button class="retail-alert__close" t-on-click="this.props.close" t-att-disabled="this.state.busy" aria-label="Закрыть">
+                    <svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg>
+                </button>
+                <footer class="retail-alert__actions">
+                    <button
+                        t-if="this.props.showCancel"
+                        class="retail-alert__button retail-alert__button--secondary"
+                        t-on-click="this.props.close"
+                        t-att-disabled="this.state.busy"
+                        t-out="this.props.cancelLabel"/>
+                    <button
+                        class="retail-alert__button retail-alert__button--primary"
+                        t-on-click="this.confirm"
+                        t-att-disabled="this.state.busy">
+                        <span t-if="this.state.busy">Выполняется…</span>
+                        <span t-else="" t-out="this.props.confirmLabel"/>
+                    </button>
+                </footer>
+            </section>
+        </Dialog>
+    </t>
+</templates>

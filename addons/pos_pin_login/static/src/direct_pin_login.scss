@@ -148,18 +148,20 @@
 }
 
 .pos-direct-pin-card {
-    width: 35rem;
+    width: 46rem;
     max-width: calc(100vw - 2rem);
     margin: auto;
-    padding: 1.5rem 3rem;
-    border: 1px solid rgba(54, 65, 76, 0.08);
-    border-radius: 0.45rem;
-    background: rgba(255, 255, 255, 0.96);
-    box-shadow: 0 1.25rem 3.5rem rgba(56, 66, 77, 0.16);
+    padding: 2.2rem 4rem 2.5rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow:
+        0 1.5rem 3.75rem rgba(35, 43, 51, 0.18),
+        0 0.2rem 0.65rem rgba(35, 43, 51, 0.08);
 }
 
 .retail-pin-brand {
-    min-height: 4rem;
+    min-height: 5.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -168,8 +170,8 @@
 
 .retail-pin-logo {
     width: auto;
-    max-width: 9rem;
-    height: 4rem;
+    max-width: 22rem;
+    height: 5.5rem;
     object-fit: contain;
 }
 
@@ -185,37 +187,50 @@
 }
 
 .retail-pin-instruction {
-    margin: 1rem 0 0.7rem;
+    margin: 2.1rem 0 0.75rem;
     color: var(--retail-muted);
-    font-size: 1.15rem;
+    font-size: 1.35rem;
     text-align: center;
 }
 
 .pos-direct-pin-input-row {
-    width: 21rem;
+    width: 26rem;
     max-width: 100%;
-    min-height: 3.25rem;
-    margin: 0 auto 0.7rem;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: 2.7rem;
+    margin: 2.1rem auto 0.8rem;
+    position: relative;
+    display: block;
     align-items: center;
-    border-bottom: 2px solid #d5dbe0;
+    border: 0;
 }
 
 .pos-direct-pin-display {
     min-width: 0;
-    min-height: 3.1rem;
+    min-height: 2.7rem;
     padding: 0.2rem 0.5rem !important;
     border: 0 !important;
     outline: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
     color: var(--retail-ink);
-    font-size: 1.7rem;
+    font-size: 1.6rem;
     letter-spacing: 0.55rem;
+
+    &::placeholder {
+        color: var(--retail-muted);
+        font-size: 1.05rem;
+        font-weight: 400;
+        letter-spacing: 0;
+        opacity: 1;
+    }
 }
 
 .pos-direct-pin-visibility {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    z-index: 2;
+    transform: translateY(-50%);
     width: 2.75rem;
     height: 2.75rem;
     padding: 0;
@@ -235,6 +250,7 @@
     }
 
     &:active {
+        transform: translateY(-50%);
         background: #e2e7ea;
     }
 }
@@ -250,38 +266,63 @@
 }
 
 .pos-direct-pin-keypad {
-    width: 22rem;
+    width: 26rem;
     max-width: 100%;
     margin: 0 auto;
+    position: relative;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.45rem 1.1rem;
+    gap: 0;
+
+    &::before,
+    &::after {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        content: "";
+        pointer-events: none;
+    }
+
+    &::before {
+        background:
+            linear-gradient(#d9dee2, #d9dee2) 33.333% 0 / 1px 100% no-repeat,
+            linear-gradient(#d9dee2, #d9dee2) 66.666% 0 / 1px 100% no-repeat;
+    }
+
+    &::after {
+        background:
+            linear-gradient(90deg, #d9dee2, #d9dee2) 0 25% / 100% 1px no-repeat,
+            linear-gradient(90deg, #d9dee2, #d9dee2) 0 50% / 100% 1px no-repeat,
+            linear-gradient(90deg, #d9dee2, #d9dee2) 0 75% / 100% 1px no-repeat;
+    }
 }
 
 .retail-pin-key {
-    min-height: 4rem;
+    position: relative;
+    z-index: 0;
+    min-height: 4.75rem;
     border: 0;
     border-radius: 0;
     background: transparent;
     color: var(--retail-ink);
-    font-size: 2rem;
+    font-size: 2.25rem;
     font-weight: 400;
     transition: background 100ms ease, transform 100ms ease;
 
     &:hover,
     &:focus-visible {
         outline: 0;
-        background: #eef1f3;
+        background: #f3f5f6;
     }
 
     &:active {
-        transform: scale(0.94);
+        transform: none;
         background: #e2e7ea;
     }
 }
 
 .retail-pin-key-action {
-    width: 3.75rem;
+    width: 3.9rem;
     min-height: 0;
     aspect-ratio: 1;
     align-self: center;
@@ -302,7 +343,14 @@
 }
 
 .retail-pin-key-delete {
+    width: auto;
+    min-height: 4.75rem;
+    aspect-ratio: auto;
+    align-self: stretch;
+    justify-self: stretch;
+    border-radius: 0;
     color: #8b98a3;
+    background: transparent;
 
     .retail-pin-backspace-icon {
         width: 1.9rem;
@@ -312,14 +360,33 @@
     }
 }
 
-.retail-pin-key-submit {
+.retail-pin-key-spacer {
+    min-height: 4.75rem;
+}
+
+.retail-pin-submit {
+    width: 31rem;
+    max-width: 100%;
+    min-height: 4.75rem;
+    margin: 1rem auto 0;
+    display: block;
+    border: 0;
+    border-radius: 0.2rem;
     color: #fff;
     background: var(--retail-orange);
+    font-size: 1.45rem;
+    font-weight: 650;
     box-shadow: 0 0.45rem 1rem rgba(243, 107, 33, 0.28);
+    transition: background 100ms ease, transform 100ms ease;
 
     &:hover,
-    &:focus-visible,
+    &:focus-visible {
+        outline: 0;
+        background: var(--retail-orange-dark);
+    }
+
     &:active {
+        transform: scale(0.985);
         background: var(--retail-orange-dark);
     }
 }

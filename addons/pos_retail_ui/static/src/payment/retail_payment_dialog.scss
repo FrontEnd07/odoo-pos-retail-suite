@@ -1,0 +1,128 @@
+.retail-payment-dialog {
+    width: calc(100vw - 3rem);
+    max-width: 76rem;
+    height: calc(100vh - 4.5rem);
+    max-height: 58rem;
+    border: 0;
+    border-radius: 0.65rem;
+    background: #fff;
+    box-shadow: 0 1.25rem 3.5rem rgba(22, 29, 35, 0.3);
+}
+
+.retail-payment-dialog__body {
+    height: 100%;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+.retail-payment {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    color: #27323d;
+    background: #f4f5f6;
+}
+
+.retail-payment__header {
+    min-height: 4.25rem;
+    padding: 0 1.25rem 0 1.5rem;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #dce1e4;
+    background: #fff;
+
+    h2 {
+        margin: 0;
+        color: #202830;
+        font-size: 1.35rem;
+        font-weight: 700;
+    }
+}
+
+.retail-payment__close {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    display: grid;
+    place-items: center;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #74808a;
+
+    svg {
+        width: 1.45rem;
+        height: 1.45rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+    }
+
+    &:hover,
+    &:focus-visible {
+        outline: 0;
+        background: #eef1f2;
+    }
+}
+
+.retail-payment__screen {
+    min-height: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+
+    > .payment-screen {
+        height: 100% !important;
+    }
+
+    .payment-screen .back-button {
+        display: none !important;
+    }
+
+    .payment-screen .validation-button.next {
+        width: 100% !important;
+    }
+
+    // Keep all payment method choices visible. The selected payments below
+    // are the part that should consume the remaining space and scroll.
+    .payment-screen > .d-flex.flex-column.overflow-y-auto.gap-1 {
+        flex: 0 0 auto;
+        overflow: visible !important;
+    }
+
+    .paymentmethods-container,
+    .paymentmethods {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    .paymentlines {
+        max-height: 100%;
+        flex: 1 1 auto !important;
+        min-height: 0;
+        overflow-y: auto !important;
+        overscroll-behavior: contain;
+        scrollbar-width: thin;
+        scrollbar-color: #aeb7be transparent;
+    }
+
+    .payment-buttons,
+    .switchpane {
+        flex: 0 0 auto;
+    }
+}
+
+@media (max-width: 720px), (max-height: 650px) {
+    .retail-payment-dialog {
+        width: calc(100vw - 1rem);
+        height: calc(100vh - 1rem);
+        max-height: none;
+    }
+
+    .retail-payment__header {
+        min-height: 3.5rem;
+    }
+}
